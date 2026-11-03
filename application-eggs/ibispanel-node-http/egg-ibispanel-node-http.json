@@ -1,0 +1,31 @@
+{
+  "_comment": "IbisPanel-maintained PTDL_v2 Egg for a user-uploaded Node.js HTTP application.",
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
+  "exported_at": "2026-11-03T00:00:00+00:00",
+  "name": "IbisPanel Node.js HTTP",
+  "author": "admin@ibispanel.local",
+  "description": "Run a user-uploaded Node.js HTTP application on the assigned SERVER_PORT. Installation does not fetch code or dependencies.",
+  "features": null,
+  "docker_images": {
+    "Node.js 24.22.2 LTS": "ibispanel/node-http:24.22.2"
+  },
+  "file_denylist": [],
+  "startup": "/usr/local/bin/node /home/container/index.js",
+  "config": {
+    "files": "{}",
+    "startup": "{\"done\":[\"IbisPanel development HTTP ready\"]}",
+    "logs": "{}",
+    "stop": "^C"
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/sh\nset -eu\nmkdir -p /mnt/server\nprintf '%s\\n' 'Upload index.js through the IbisPanel file manager.'",
+      "container": "node:24.22.2-bookworm-slim",
+      "entrypoint": "sh"
+    }
+  },
+  "variables": []
+}
