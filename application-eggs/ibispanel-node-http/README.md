@@ -8,6 +8,12 @@ The upstream generic Egg's Wings-compatible `ghcr.io/ptero-eggs/yolks:nodejs_24`
 
 The fixture answers `GET /` with the text in `message.txt`, logs requests, and handles SIGINT/SIGTERM. It requires no credentials or external dependencies. Use a private WSL allocation; the container bind address is separate from the host-side Docker port binding.
 
+## Optional configurable startup image
+
+`Dockerfile.startup` provides a separate Node.js 24.22.2 image for applications that need a custom startup command. Build it on the Wings host with `docker build -f Dockerfile.startup -t ibispanel/node-http:24.22.2-startup .`, then select **Node.js 24.22.2 LTS (configurable startup)** for that server. The original fixed-entrypoint image remains the default for the simple fixture. The configurable image executes the server's Wings `STARTUP` command through a shell; administrators should configure it only for trusted server content.
+
+The Egg installer still does not fetch source or install dependencies. For a Node.js application, import its source into the server's file area, run dependency installation and build as separate, intentional commands in the isolated server container, and set the startup command to enter the application directory and bind to the Wings-provided `${SERVER_PORT}` on `0.0.0.0`. If npm cannot write its default cache, use a cache under `/home/container` (for example, `HOME=/home/container` and `npm_config_cache=/home/container/.npm-cache`). Keep build output and dependencies in the server's runtime storage; do not commit them to the Egg repository.
+
 ## Restart this local test after WSL restarts
 
 The Phase 3A server is `ibis-phase3a-node-http` (Panel ID `5`, short ID `4a356853`, allocation port `64739`). Its files and locally built image persist in the Ubuntu WSL virtual disk. From PowerShell, start the existing services and inspect the current WSL IP:

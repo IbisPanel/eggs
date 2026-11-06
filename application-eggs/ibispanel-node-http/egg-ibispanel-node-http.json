@@ -10,7 +10,8 @@
   "description": "Run a user-uploaded Node.js HTTP application on the assigned SERVER_PORT. Installation does not fetch code or dependencies.",
   "features": null,
   "docker_images": {
-    "Node.js 24.22.2 LTS": "ibispanel/node-http:24.22.2"
+    "Node.js 24.22.2 LTS": "ibispanel/node-http:24.22.2",
+    "Node.js 24.22.2 LTS (configurable startup)": "ibispanel/node-http:24.22.2-startup"
   },
   "file_denylist": [],
   "startup": "/usr/local/bin/node /home/container/index.js",
