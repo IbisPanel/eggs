@@ -14,6 +14,8 @@ The fixture answers `GET /` with the text in `message.txt`, logs requests, and h
 
 The Egg installer still does not fetch source or install dependencies. For a Node.js application, import its source into the server's file area, run dependency installation and build as separate, intentional commands in the isolated server container, and set the startup command to enter the application directory and bind to the Wings-provided `${SERVER_PORT}` on `0.0.0.0`. If npm cannot write its default cache, use a cache under `/home/container` (for example, `HOME=/home/container` and `npm_config_cache=/home/container/.npm-cache`). Keep build output and dependencies in the server's runtime storage; do not commit them to the Egg repository.
 
+Wings recognizes both the original fixture's `IbisPanel development HTTP ready` line and Next.js production's `Ready in ...ms` line (including ANSI-styled output). It marks a server running only after its configured startup output matches; a listening port alone does not change state. The Egg uses SIGTERM for graceful stop. For Next.js, prefer a direct startup such as `cd /home/container/app && exec node node_modules/next/dist/bin/next start -H 0.0.0.0 -p ${SERVER_PORT}`; an `npm run start` wrapper can leave the container running after Wings sends a stop signal. The directory must contain an already-built application. Keep the original fixed-entrypoint fixture available for its existing smoke test.
+
 ## Restart this local test after WSL restarts
 
 The Phase 3A server is `ibis-phase3a-node-http` (Panel ID `5`, short ID `4a356853`, allocation port `64739`). Its files and locally built image persist in the Ubuntu WSL virtual disk. From PowerShell, start the existing services and inspect the current WSL IP:
