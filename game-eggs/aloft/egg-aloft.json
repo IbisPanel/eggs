@@ -64,7 +64,7 @@
             "name": "Server Name",
             "description": "Name of the server to appear in the server list. Currently doesn't support spaces.",
             "env_variable": "SERVER_NAME",
-            "default_value": "A_Pterodactyl_Hosted_Server",
+            "default_value": "A_IbisPanel_Hosted_Server",
             "user_viewable": true,
             "user_editable": true,
             "rules": "required|string|alpha_dash|max:100",

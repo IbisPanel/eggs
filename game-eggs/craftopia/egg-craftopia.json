@@ -54,7 +54,7 @@
             "name": "World Name",
             "description": "",
             "env_variable": "WORLD_NAME",
-            "default_value": "Pterodactyl Server",
+            "default_value": "IbisPanel Server",
             "user_viewable": true,
             "user_editable": true,
             "rules": "required|string|max:50",

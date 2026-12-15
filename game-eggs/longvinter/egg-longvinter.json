@@ -44,7 +44,7 @@
             "name": "Server Tag",
             "description": "It's the tag that allows for easier search of the server. Please don't use the word OFFICIAL on it. \r\nAnd only place one tag.",
             "env_variable": "SERVER_TAG",
-            "default_value": "Pterodactyl",
+            "default_value": "IbisPanel",
             "user_viewable": true,
             "user_editable": true,
             "rules": "required|string|max:20",

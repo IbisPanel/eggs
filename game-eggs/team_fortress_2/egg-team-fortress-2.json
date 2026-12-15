@@ -34,7 +34,7 @@
             "name": "Server Name",
             "description": "The name your server will show up as in the in-game server browser.",
             "env_variable": "HOSTNAME",
-            "default_value": "A Pterodactyl Hosted TF2 Server",
+            "default_value": "A IbisPanel Hosted TF2 Server",
             "user_viewable": true,
             "user_editable": true,
             "rules": "required|string|max:64",

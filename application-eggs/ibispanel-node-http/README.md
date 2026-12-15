@@ -1,4 +1,4 @@
-# IbisPanel Node.js HTTP development Egg
+# IbisPanel Node.js Web Egg
 
 This separately maintained PTDL_v2 Egg runs an uploaded `index.js` with Node.js 24.22.2 LTS. The install script creates the server directory only. It does not clone code, run `npm install`, execute remote scripts, or interpolate startup variables into a shell command. Upload `index.js` and `message.txt` from this directory through the IbisPanel file manager before starting the server. The application uses the Wings-provided `SERVER_PORT` and binds to `0.0.0.0` inside its container.
 

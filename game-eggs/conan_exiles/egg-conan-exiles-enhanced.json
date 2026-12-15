@@ -114,7 +114,7 @@
             "name": "Server Name",
             "description": "The name used by the server",
             "env_variable": "SERVER_NAME",
-            "default_value": "Pterodactyl hosted Server",
+            "default_value": "IbisPanel hosted Server",
             "user_viewable": true,
             "user_editable": true,
             "rules": "required|string",

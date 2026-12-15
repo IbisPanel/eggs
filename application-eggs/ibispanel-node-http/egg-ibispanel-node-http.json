@@ -5,7 +5,7 @@
     "update_url": null
   },
   "exported_at": "2026-11-03T00:00:00+00:00",
-  "name": "IbisPanel Node.js HTTP",
+  "name": "IbisPanel Node.js Web",
   "author": "admin@ibispanel.local",
   "description": "Run a user-uploaded Node.js HTTP application on the assigned SERVER_PORT. Installation does not fetch code or dependencies.",
   "features": ["service.http"],
@@ -19,7 +19,7 @@
     "files": "{}",
     "startup": "{\"done\":[\"IbisPanel development HTTP ready\",\"regex:Ready in [0-9.]+(?:ms|s)\"],\"strip_ansi\":true}",
     "logs": "{}",
-    "stop": "^TERM"
+    "stop": "^SIGTERM"
   },
   "scripts": {
     "installation": {
@@ -28,5 +28,6 @@
       "entrypoint": "sh"
     }
   },
-  "variables": []
+  "variables": [],
+  "tags": ["nodejs"]
 }

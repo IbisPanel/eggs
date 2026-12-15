@@ -32,7 +32,7 @@
             "name": "Name",
             "description": "Name of the server",
             "env_variable": "SERVER_NAME",
-            "default_value": "A Pterodactyl Server",
+            "default_value": "A IbisPanel Server",
             "user_viewable": true,
             "user_editable": true,
             "rules": "required|string|max:50",

@@ -34,7 +34,7 @@
             "name": "World Name",
             "description": "Name of the world to create and load on start. Must not be blank",
             "env_variable": "WORLD_NAME",
-            "default_value": "Pterodactyl Server",
+            "default_value": "IbisPanel Server",
             "user_viewable": true,
             "user_editable": true,
             "rules": "required|string|max:64",

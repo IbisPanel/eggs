@@ -74,7 +74,7 @@
             "name": "[SERVER] Server Name",
             "description": "Sets the name of your server in the client server browser. Chat_Commands#Text_markup can be used to add color or modify the appearance of the text.",
             "env_variable": "SRV_NAME",
-            "default_value": "Hosted by Pterodactyl",
+            "default_value": "Hosted by IbisPanel",
             "user_viewable": true,
             "user_editable": true,
             "rules": "required|string|max:50",
