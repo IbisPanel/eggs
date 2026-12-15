@@ -16,16 +16,13 @@ The Egg installer still does not fetch source or install dependencies. For a Nod
 
 Wings recognizes both the original fixture's `IbisPanel development HTTP ready` line and Next.js production's `Ready in ...ms` line (including ANSI-styled output). It marks a server running only after its configured startup output matches; a listening port alone does not change state. The Egg uses SIGTERM for graceful stop. For Next.js, prefer a direct startup such as `cd /home/container/app && exec node node_modules/next/dist/bin/next start -H 0.0.0.0 -p ${SERVER_PORT}`; an `npm run start` wrapper can leave the container running after Wings sends a stop signal. The directory must contain an already-built application. Keep the original fixed-entrypoint fixture available for its existing smoke test.
 
-## Restart this local test after WSL restarts
+## Restart a private development fixture
 
-The Phase 3A server is `ibis-phase3a-node-http` (Panel ID `5`, short ID `4a356853`, allocation port `64739`). Its files and locally built image persist in the Ubuntu WSL virtual disk. From PowerShell, start the existing services and inspect the current WSL IP:
+The fixture files and locally built image persist in the development distribution's virtual disk. Start the local Panel with `panel/scripts/dev-up.ps1`, then start the existing Docker and Wings services if needed. Inspect the current private address and image from PowerShell:
 
 ```powershell
-wsl.exe -d Ubuntu-24.04 -u root -- systemctl start docker wings
-wsl.exe -d Ubuntu-24.04 -u omenh -- hostname -I
+wsl.exe -d Ubuntu-24.04 -- hostname -I
 wsl.exe -d Ubuntu-24.04 -u root -- docker image inspect ibispanel/node-http:24.22.2
 ```
 
-If the image is missing, rebuild it from this directory inside WSL with `docker build -t ibispanel/node-http:24.22.2 .`. Ensure the Panel's local `artisan serve` is running on `127.0.0.1:8000` (see the Phase 2B operations report in the workspace root). If the WSL private IP changed from `172.20.175.81`, add a new private allocation for port `64739` in the node's Allocation tab and reassign **only server ID 5** to it in the server's Build tab; retire the old allocation after confirming no server uses it. Check that Docker will bind the new private IP, then open `http://127.0.0.1:8000/server/4a356853` and click **Start**. Test from Windows with `curl.exe --noproxy '*' http://<current-WSL-IP>:64739/`.
-
-The Phase 2B Mumble server (ID `4`) is unrelated and must remain stopped and unchanged. This setup is for private development; it does not configure a public listener, domain, proxy, or TLS.
+If the image is missing, build it from this directory inside WSL with `docker build -t ibispanel/node-http:24.22.2 .`. If the fixture's previous private IP changed, assign an available private allocation to the disposable fixture in the Panel and confirm Docker can bind it. Start the fixture and test `http://<private-allocation-IP>:<port>/` from the local machine. Historical test server IDs and allocations are recorded in `PHASE-3A.md`.

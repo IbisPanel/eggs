@@ -1,6 +1,6 @@
 # IbisPanel Eggs foundation
 
-This repository preserves existing official Pterodactyl workload definitions, with each source collection in its own subtree. No new Eggs or installation scripts were written in Phase 0.
+This repository publishes IbisPanel's maintained workload definitions alongside imported Pterodactyl community collections. The maintained Node.js Web and Generic Eggs live in `application-eggs/ibispanel-node-http` and `application-eggs/ibispanel-node-generic`.
 
 | Directory | Contents | License |
 | --- | --- | --- |
