@@ -2,7 +2,12 @@
   "_comment": "IbisPanel-maintained derivative of the supplied Pterodactyl Node.js Generic Egg by parker@parkervcp.com. See README.md for attribution and safety changes.",
   "meta": {
     "version": "PTDL_v2",
-    "update_url": null
+    "update_url": null,
+    "ibispanel": {
+      "maintainer": "IbisPanel Software",
+      "original_author": "parker@parkervcp.com",
+      "source": "ibispanel"
+    }
   },
   "exported_at": "2026-11-12T00:00:00+00:00",
   "name": "IbisPanel Node.js Generic",
