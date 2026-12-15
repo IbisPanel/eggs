@@ -2,7 +2,12 @@
   "_comment": "IbisPanel-maintained PTDL_v2 Egg for a user-uploaded Node.js HTTP application.",
   "meta": {
     "version": "PTDL_v2",
-    "update_url": null
+    "update_url": null,
+    "ibispanel": {
+      "maintainer": "IbisPanel Software",
+      "original_author": "IbisPanel Software",
+      "source": "ibispanel"
+    }
   },
   "exported_at": "2026-11-03T00:00:00+00:00",
   "name": "IbisPanel Node.js Web",
